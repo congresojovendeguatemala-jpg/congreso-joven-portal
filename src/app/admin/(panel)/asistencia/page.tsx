@@ -15,6 +15,7 @@ export default async function Asistencia() {
       startsAt: s.events.startsAt,
       capacity: s.events.capacity,
       registrationOpen: s.events.registrationOpen,
+      closedAt: s.events.registrationClosedAt,
       confirmados: sql<number>`count(${r.id}) filter (where ${r.status} <> 'cancelado')`.mapWith(Number),
       asistieron: sql<number>`count(${r.id}) filter (where ${r.status} = 'asistio')`.mapWith(Number),
       cancelados: sql<number>`count(${r.id}) filter (where ${r.status} = 'cancelado')`.mapWith(Number),
@@ -23,7 +24,7 @@ export default async function Asistencia() {
     .leftJoin(r, eq(r.eventId, s.events.id))
     .groupBy(s.events.id)
     .orderBy(desc(s.events.startsAt));
-  const visible = rows.filter((e) => e.registrationOpen || e.confirmados + e.cancelados > 0);
+  const visible = rows.filter((e) => e.registrationOpen || e.closedAt || e.confirmados + e.cancelados > 0);
 
   return (
     <div className="max-w-5xl">
@@ -37,7 +38,8 @@ export default async function Asistencia() {
             <div>
               <p className="font-serif text-xl">{e.title}</p>
               <p className="text-sm text-graphite">
-                {fmtDate(e.startsAt, { dateStyle: "long", timeStyle: "short" })} · {e.registrationOpen ? "Inscripciones abiertas" : "Inscripciones cerradas"}
+                {fmtDate(e.startsAt, { dateStyle: "long", timeStyle: "short" })} ·{" "}
+                {e.registrationOpen ? <span className="text-emerald-700">Convocatoria abierta</span> : e.closedAt ? "Convocatoria concluida" : "Inscripciones cerradas"}
               </p>
             </div>
             <div className="flex gap-6 text-center">

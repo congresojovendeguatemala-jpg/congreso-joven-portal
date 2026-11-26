@@ -399,6 +399,8 @@ export const events = pgTable("events", {
   /** Conferencistas e invitados: nombre, cargo y grupo («Conferencista», «Diputados»…). */
   speakers: jsonb("speakers").$type<{ name: string; role: string; group: string }[]>(),
   registrationOpen: boolean("registration_open").notNull().default(false),
+  /** Momento en que se concluyó la convocatoria desde el panel (null = no concluida). */
+  registrationClosedAt: timestamp("registration_closed_at", { withTimezone: true }),
   capacity: integer("capacity"),
   published: boolean("published").notNull().default(false),
 });

@@ -5,17 +5,17 @@ import { db, schema as s } from "@/db";
 import { requireCapability } from "@/lib/auth";
 import { audit } from "@/lib/audit";
 import { fmtDate } from "@/lib/format";
-import { setRegistrationStatus } from "../../../attendance-actions";
+import { concludeRegistration, reopenRegistration, setRegistrationStatus } from "../../../attendance-actions";
 
 const LABEL = { confirmado: "Confirmado", asistio: "Asistió", cancelado: "Cancelado" } as const;
 const TONE = { confirmado: "bg-blue-100 text-navy-800", asistio: "bg-emerald-50 text-emerald-800", cancelado: "bg-stone-200 text-stone-400" } as const;
 const norm = (t: string) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const fmtDpi = (d: string) => `${d.slice(0, 4)} ${d.slice(4, 9)} ${d.slice(9)}`;
 
-export default async function AsistenciaEvento({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ q?: string; estado?: string }> }) {
+export default async function AsistenciaEvento({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ q?: string; estado?: string; ok?: string; error?: string }> }) {
   const user = await requireCapability("events.manage");
   const { id } = await params;
-  const { q = "", estado = "" } = await searchParams;
+  const { q = "", estado = "", ok, error } = await searchParams;
   if (!/^\d+$/.test(id)) notFound();
   const [ev] = await db.select().from(s.events).where(eq(s.events.id, Number(id)));
   if (!ev) notFound();
@@ -56,6 +56,34 @@ export default async function AsistenciaEvento({ params, searchParams }: { param
           <Link href={`/admin/r/eventos/${ev.id}`} className="rounded border border-stone-300 px-4 py-2 hover:bg-white">Editar evento</Link>
         </div>
       </div>
+
+      {ok && <p className="mt-4 border-l-2 border-emerald-600 bg-emerald-50 px-4 py-2 text-sm" role="status">{ok}</p>}
+      {error && <p className="mt-4 border-l-2 border-rose-600 bg-rose-50 px-4 py-2 text-sm text-rose-800" role="alert">{error}</p>}
+
+      {/* Estado de la convocatoria */}
+      {ev.registrationOpen ? (
+        <form action={concludeRegistration.bind(null, ev.id)} className="mt-6 flex flex-wrap items-center gap-4 border border-emerald-700/25 bg-emerald-50/60 p-4">
+          <div className="mr-auto">
+            <p className="font-medium text-emerald-900">● Convocatoria abierta</p>
+            <p className="text-sm text-graphite">El formulario de la página del evento está aceptando confirmaciones.</p>
+          </div>
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" name="confirm" required /> Confirmo que ya no se aceptarán más respuestas
+          </label>
+          <button className="rounded bg-rose-700 px-4 py-2 text-sm font-medium text-white hover:bg-rose-800">Concluir convocatoria</button>
+        </form>
+      ) : (
+        <form action={reopenRegistration.bind(null, ev.id)} className="mt-6 flex flex-wrap items-center gap-4 border border-stone-300 bg-stone-100 p-4">
+          <div className="mr-auto">
+            <p className="font-medium">■ Convocatoria concluida</p>
+            <p className="text-sm text-graphite">
+              {ev.registrationClosedAt ? `Cerrada el ${fmtDate(ev.registrationClosedAt, { dateStyle: "long", timeStyle: "short" })}. ` : ""}
+              El formulario ya no acepta respuestas; la página del evento muestra un aviso de cierre.
+            </p>
+          </div>
+          <button className="rounded border border-navy-900 px-4 py-2 text-sm font-medium text-navy-900 hover:bg-navy-900 hover:text-white">Reabrir convocatoria</button>
+        </form>
+      )}
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="border border-stone-200 bg-white p-5">

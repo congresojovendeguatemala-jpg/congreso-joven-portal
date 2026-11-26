@@ -36,6 +36,13 @@
       "when": 1794348854600,
       "tag": "0004_inscripciones-eventos",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795733390552,
+      "tag": "0005_cierre-convocatoria",
+      "breakpoints": true
     }
   ]
 }

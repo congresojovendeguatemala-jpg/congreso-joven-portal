@@ -114,6 +114,16 @@ export default async function Evento({ params }: P) {
               </section>
             )}
 
+            {!e.registrationOpen && e.registrationClosedAt && !ended && (
+              <section id="confirmar" className="mt-12 scroll-mt-28 border border-stone-300 bg-stone-100 p-6 md:p-8" role="status">
+                <p className="eyebrow text-graphite">Registro</p>
+                <h2 className="mt-2 font-serif text-3xl">Convocatoria concluida</h2>
+                <p className="mt-2 text-graphite">
+                  Ya no se aceptan nuevas confirmaciones de asistencia para este evento. Si ya confirmaste, te esperamos: recuerda llevar tu DPI.
+                </p>
+              </section>
+            )}
+
             {groups.map((g) => (
               <section key={g} className="mt-10">
                 <h2 className="eyebrow rule-under inline-block text-blue-600">{g}</h2>
