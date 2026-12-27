@@ -91,7 +91,7 @@ export function Header() {
       {open && (
         <nav id="menu-movil" aria-label="Menú móvil" className="border-t border-white/10 bg-ink px-5 pb-8 pt-4 xl:hidden">
           <ul className="space-y-1">
-            {[...NAV, { href: "/elecciones", label: "Elecciones" }, { href: "/eventos", label: "Eventos" }, { href: "/contacto", label: "Contacto" }].map((n) => (
+            {[...NAV, { href: "/elecciones", label: "Elecciones" }, { href: "/eventos", label: "Eventos" }, { href: "/encuesta-mixco", label: "Encuesta de Mixco" }, { href: "/contacto", label: "Contacto" }].map((n) => (
               <li key={n.href}>
                 <Link href={n.href} className="block py-2.5 font-serif text-xl text-white/90">
                   {n.label}

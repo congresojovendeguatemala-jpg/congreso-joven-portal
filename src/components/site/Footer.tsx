@@ -25,6 +25,7 @@ const COLS = [
   {
     title: "Participa",
     links: [
+      ["/encuesta-mixco", "Encuesta Ciudadana de Mixco"],
       ["/participa/integrante", "Ser integrante"],
       ["/participa/voluntario", "Voluntariado"],
       ["/participa/autor", "Escribir en Actualidad"],

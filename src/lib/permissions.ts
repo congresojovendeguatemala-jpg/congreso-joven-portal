@@ -23,6 +23,10 @@ export const CAPABILITIES = [
   "users.manage",
   "audit.view",
   "content_requests.view",
+  // Encuesta de Mixco: resultados (sin identidades), contactos (sin opiniones) y apertura/cierre, por separado.
+  "survey.results",
+  "survey.contacts",
+  "survey.manage",
 ] as const;
 
 export type Capability = (typeof CAPABILITIES)[number];
@@ -55,6 +59,7 @@ const ROLE_CAPS: Record<Role, readonly Capability[] | "*"> = {
     "dashboard.view", "applications.view", "applications.review", "applications.export",
     "org.edit", "people.edit", "territory.edit", "projects.edit", "international.edit",
     "timeline.edit", "media.upload", "media.manage", "events.manage", "audit.view", "content_requests.view",
+    "survey.results",
   ],
   admin_comunicacion: [
     "dashboard.view", "articles.submit", "articles.review", "articles.publish", "authors.manage",

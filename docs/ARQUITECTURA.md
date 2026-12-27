@@ -51,12 +51,13 @@
 /elecciones             Democracia interna (documentación, no votación en vivo)
 /archivo                Galería, videoteca, documentos y búsqueda por metadatos
 /eventos                Calendario e inscripciones
+/encuesta-mixco         Encuesta Ciudadana de Mixco y su aviso de privacidad
 /contacto, /privacidad, /terminos
 /admin/**               Panel privado (protegido por middleware y capacidades)
 ```
 
 ## 5. Modelo de datos (resumen)
-`users`, `sessions`, `audit_log` · `people` (personas públicas: autoridades, autores) · `organs` (árbol de órganos con `parentId`, `kind`, `active`, `confirmed`) · `positions` (persona + órgano + cargo + período) · `regions`, `departments`, `municipalities` · `applications` (postulaciones de las 6 modalidades, `type` + `data` JSON + estado + historial) · `articles`, `categories`, `article_reviews` · `projects` · `international_engagements` · `partners` · `timeline_events` · `events`, `event_registrations` · `media`, `documents`, `tags` · `content_requests` · `settings` (clave/valor: nombre del medio, cifras, redes).
+`users`, `sessions`, `audit_log` · `people` (personas públicas: autoridades, autores) · `organs` (árbol de órganos con `parentId`, `kind`, `active`, `confirmed`) · `positions` (persona + órgano + cargo + período) · `regions`, `departments`, `municipalities` · `applications` (postulaciones de las 6 modalidades, `type` + `data` JSON + estado + historial) · `articles`, `categories`, `article_reviews` · `projects` · `international_engagements` · `partners` · `timeline_events` · `events`, `event_registrations` · `media`, `documents`, `tags` · `content_requests` · `settings` (clave/valor: nombre del medio, cifras, redes) · `survey_*` (encuesta de Mixco: contacto y opiniones separados, ver [ENCUESTA-MIXCO.md](ENCUESTA-MIXCO.md)).
 
 ## 6. Seguridad
 - Cookie de sesión `httpOnly`, `secure`, `sameSite=lax`; el token se guarda hasheado (SHA-256) en la BD.

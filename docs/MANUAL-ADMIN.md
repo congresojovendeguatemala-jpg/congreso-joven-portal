@@ -10,7 +10,7 @@
 | Rol | Puede |
 |---|---|
 | Superadministrador | Todo, incluidos usuarios y configuración |
-| Administrador institucional | Postulaciones (revisar y exportar), organigrama, personas, territorio, proyectos, internacional, historia, auditoría |
+| Administrador institucional | Postulaciones (revisar y exportar), organigrama, personas, territorio, proyectos, internacional, historia, auditoría, resultados de la encuesta de Mixco (sin contactos) |
 | Administrador de comunicación | Revisar y publicar artículos, autores, multimedia, eventos |
 | Editor jefe | Aprobar y publicar artículos |
 | Editor | Revisar artículos (no publica) |
@@ -98,6 +98,18 @@ Borrador → Enviado a revisión → En revisión → (Requiere correcciones ↺
 El buscador de **Archivo** encuentra fotos, videos, documentos y acontecimientos por persona, evento, etiqueta, año, categoría y departamento.
 
 Publica fotografías de personas solo con su consentimiento. El formulario de participación ya registra ese consentimiento.
+
+## Asistencia a eventos
+**Asistencia a eventos** muestra las confirmaciones de cada evento y permite cambiar su estado.
+- **Concluir convocatoria:** marca la casilla y confirma. El formulario deja de aceptar respuestas; las recibidas se conservan.
+- **Reabrir:** vuelve a aceptar respuestas.
+
+## Encuesta de Mixco
+- **Resultados:** gráficas con filtros por zona, colonia, edad y fecha; exportación a Excel, CSV y PDF; botón para abrir o cerrar la encuesta.
+- **Respuestas abiertas:** textos sueltos. Oculta los que contengan datos personales o insultos.
+- **Contactos y solicitudes:** solo superadministradores. Personas que autorizaron invitaciones y solicitudes sobre datos personales.
+
+Ninguna pantalla muestra qué contestó una persona. Los resultados no son públicos ni representan a toda la población. Guía completa: [ENCUESTA-MIXCO.md](ENCUESTA-MIXCO.md).
 
 ## Contenido pendiente
 **Contenido pendiente** reúne los materiales que faltan (logotipo, fotografías, biografías, documentos), agrupados por etapa. Marca cada uno como *Recibido* cuando llegue el material y como *Completado* cuando ya esté publicado.

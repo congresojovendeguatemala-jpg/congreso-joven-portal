@@ -22,6 +22,7 @@ Cada rama distinta de `main` genera una vista previa (*Preview*). **Atención:**
 | `DATABASE_URL`, `POSTGRES_URL`, … | todos | Integración Neon |
 | `BLOB_READ_WRITE_TOKEN` | Production, Preview | Vercel Blob |
 | `IP_SALT` | Production (secreta) | Generada al azar |
+| `SURVEY_ENC_KEY` | Production (secreta) | Cifra los contactos de la encuesta de Mixco. Sin ella la encuesta no abre. Ver [ENCUESTA-MIXCO.md](ENCUESTA-MIXCO.md) |
 | `NEXT_PUBLIC_SITE_URL` | Production | `https://congreso-joven-portal.vercel.app` (cambiar al conectar un dominio propio) |
 
 ## Tareas de administración sobre la base de producción

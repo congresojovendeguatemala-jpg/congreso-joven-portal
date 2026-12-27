@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const fixed = ["", "/conocenos", "/estructura", "/territorio", "/participa", "/proyectos", "/internacional", "/congreso", "/actualidad", "/elecciones", "/archivo", "/archivo/galeria", "/archivo/videos", "/archivo/documentos", "/eventos", "/contacto"];
+  const fixed = ["", "/conocenos", "/estructura", "/territorio", "/participa", "/proyectos", "/internacional", "/congreso", "/actualidad", "/elecciones", "/archivo", "/archivo/galeria", "/archivo/videos", "/archivo/documentos", "/eventos", "/contacto", "/encuesta-mixco"];
   const [articles, projects, engagements, people, regions, albums, events] = await Promise.all([
     db.select({ slug: s.articles.slug, updatedAt: s.articles.updatedAt }).from(s.articles).where(eq(s.articles.status, "publicado")),
     db.select({ slug: s.projects.slug }).from(s.projects).where(eq(s.projects.active, true)),

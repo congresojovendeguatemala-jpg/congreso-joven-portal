@@ -43,6 +43,13 @@
       "when": 1795733390552,
       "tag": "0005_cierre-convocatoria",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798347920500,
+      "tag": "0006_encuesta-mixco",
+      "breakpoints": true
     }
   ]
 }

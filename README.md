@@ -64,5 +64,6 @@ docs/                documentación
 | 8. Proyectos e internacional | ✅ visualización y edición desde el panel |
 | 9. Panel administrativo | ✅ resumen, postulaciones, pendientes, auditoría, personas y cargos, órganos, línea de tiempo, regiones, departamentos, proyectos, eventos, internacional, alianzas, configuración, usuarios |
 | 10. Galería y archivo | ✅ subida múltiple con verificación de tipo, álbumes, galería con visor, videoteca (YouTube sin cookies), biblioteca de documentos, búsqueda unificada por persona, evento, año, categoría y departamento · ⏳ almacenamiento S3 para producción |
+| Encuesta Ciudadana de Mixco | ✅ formulario, panel privado y exportación ([documentación](docs/ENCUESTA-MIXCO.md)) · ⏳ requiere `SURVEY_ENC_KEY` en producción |
 | 11. Seguridad y pruebas | ✅ sesiones, RBAC, auditoría, cabeceras · ⏳ pruebas automatizadas |
 | 12. Despliegue y documentación | ✅ documentación · ⏳ despliegue (requiere cuentas) |

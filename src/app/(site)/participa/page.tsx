@@ -10,6 +10,15 @@ export default function Participa() {
     <>
       <PageHero n={5} label="Modalidades de participación" title={<>Hay un lugar para ti <span className="text-blue-300">en Congreso Joven.</span></>} intro="Elige cómo quieres involucrarte. Cada modalidad tiene su propio proceso y todas las solicitudes las revisa una persona del equipo institucional." />
       <section className="py-20">
+        <Container className="mb-12">
+          <Link href="/encuesta-mixco" className="group grid gap-4 bg-navy-900 p-7 text-white transition hover:bg-navy-800 md:grid-cols-[1fr_auto] md:items-center md:p-9">
+            <div>
+              <h2 className="font-serif text-2xl md:text-3xl">Encuesta Ciudadana de Mixco</h2>
+              <p className="mt-2 text-blue-100/80">Si vives en Mixco, cuéntanos qué necesita tu municipio. Toma entre 5 y 8 minutos.</p>
+            </div>
+            <span className="font-medium text-glow-strong">Responder la encuesta</span>
+          </Link>
+        </Container>
         <Container className="space-y-px bg-stone-200">
           {LISTED_MODALITIES.map((m) => (
             <Link key={m.slug} href={`/participa/${m.slug}`} className="group grid gap-6 bg-paper p-7 transition hover:bg-white md:grid-cols-[80px_1fr_1.2fr_auto] md:items-center md:p-9">

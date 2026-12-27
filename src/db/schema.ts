@@ -524,3 +524,84 @@ export const contentRequests = pgTable(
   },
   (t) => [uniqueIndex("content_requests_item_uq").on(t.section, t.item)],
 );
+
+/* ───────────── Encuesta Ciudadana de Mixco ─────────────
+ * SEPARACIÓN DELIBERADA: `survey_contacts` (quién) y `survey_responses` / `survey_texts` (qué opina)
+ * no comparten ningún identificador. No agregues claves foráneas, horas exactas, IP ni números
+ * consecutivos: permitirían unir a una persona con sus opiniones. Ver docs/ENCUESTA-MIXCO.md.
+ */
+
+/** Respuestas cerradas, anónimas. `day` es solo la fecha; la edad se guarda en rangos. */
+export const surveyResponses = pgTable(
+  "survey_responses",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    day: date("day").notNull(),
+    zone: integer("zone").notNull(),
+    neighborhood: text("neighborhood").notNull(),
+    ageBand: text("age_band").notNull(),
+    answers: jsonb("answers").$type<Record<string, string | string[]>>().notNull(),
+  },
+  (t) => [index("survey_responses_zone_idx").on(t.zone, t.neighborhood), index("survey_responses_day_idx").on(t.day)],
+);
+
+/** Respuestas abiertas, sueltas: no se vinculan ni con la persona ni con el resto de sus respuestas. */
+export const surveyTexts = pgTable(
+  "survey_texts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    question: text("question").notNull(),
+    body: text("body").notNull(),
+    day: date("day").notNull(),
+    zone: integer("zone").notNull(),
+    ageBand: text("age_band").notNull(),
+    hidden: boolean("hidden").notNull().default(false),
+  },
+  (t) => [index("survey_texts_question_idx").on(t.question, t.hidden)],
+);
+
+/** Contacto, cifrado (AES-256-GCM). Los hash con clave solo sirven para detectar duplicados. */
+export const surveyContacts = pgTable(
+  "survey_contacts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    month: text("month").notNull(),
+    emailHash: text("email_hash").notNull().unique(),
+    phoneHash: text("phone_hash").notNull(),
+    nameEnc: text("name_enc"),
+    emailEnc: text("email_enc"),
+    phoneEnc: text("phone_enc"),
+    sectorEnc: text("sector_enc"),
+    zone: integer("zone"),
+    invites: boolean("invites").notNull().default(false),
+    network: boolean("network").notNull().default(false),
+    noticeVersion: text("notice_version").notNull(),
+  },
+  (t) => [index("survey_contacts_phone_idx").on(t.phoneHash), index("survey_contacts_month_idx").on(t.month)],
+);
+
+/** Avance del formulario, sin respuestas: separa las encuestas completas de las abandonadas. */
+export const surveyProgress = pgTable("survey_progress", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  day: date("day").notNull(),
+  lastStep: integer("last_step").notNull().default(0),
+  completed: boolean("completed").notNull().default(false),
+});
+
+/** Límite de envíos. La clave es un hash de la IP que cambia cada día. */
+export const surveyRate = pgTable("survey_rate", {
+  key: text("key").primaryKey(),
+  windowStart: timestamp("window_start", { withTimezone: true }).notNull(),
+  hits: integer("hits").notNull().default(1),
+});
+
+/** Solicitudes de acceso, corrección o eliminación de datos personales. */
+export const surveyDataRequests = pgTable("survey_data_requests", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  kind: text("kind").notNull(),
+  emailEnc: text("email_enc").notNull(),
+  messageEnc: text("message_enc"),
+  status: text("status").notNull().default("pendiente"),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  resolvedAt: timestamp("resolved_at", { withTimezone: true }),
+});

@@ -29,6 +29,14 @@ const GROUPS: { title: string; items: Item[] }[] = [
     items: [r("proyectos"), r("eventos"), { href: "/admin/asistencia", label: "Asistencia a eventos", cap: "events.manage" }, r("internacional"), r("alianzas")],
   },
   {
+    title: "Encuesta de Mixco",
+    items: [
+      { href: "/admin/encuesta", label: "Resultados", cap: "survey.results" },
+      { href: "/admin/encuesta/abiertas", label: "Respuestas abiertas", cap: "survey.results" },
+      { href: "/admin/encuesta/contactos", label: "Contactos y solicitudes", cap: "survey.contacts" },
+    ],
+  },
+  {
     title: "Archivo",
     items: [{ href: "/admin/multimedia", label: "Multimedia y documentos", cap: "media.upload" }, r("albumes")],
   },
